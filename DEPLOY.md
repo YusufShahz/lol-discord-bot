@@ -78,12 +78,10 @@ commands in `setup.sh` by hand instead: install Node 22, git, pm2.)
 **Option A — GitHub (recommended, makes updates easy):**
 
 ```bash
-git clone https://github.com/YOUR_GITHUB_USER/YOUR_REPO.git lol-bot
+git clone https://github.com/YusufShahz/lol-discord-bot.git lol-bot
 cd lol-bot
 ```
 
-Push the project from your PC first if you haven't:
-`git init` → `git add .` → commit → create repo on github.com → push.
 (`.env` is gitignored, so your tokens stay safe.)
 
 **Option B — direct upload with scp** (run from PowerShell on your PC):
