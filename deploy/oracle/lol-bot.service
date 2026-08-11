@@ -1,0 +1,34 @@
+# Optional systemd unit — use INSTEAD of pm2 if you prefer native auto-restart.
+#
+# Install:
+#   sudo cp deploy/oracle/lol-bot.service /etc/systemd/system/lol-bot.service
+#   (edit WorkingDirectory and User below if your paths differ)
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now lol-bot
+#
+# Manage:
+#   sudo systemctl status lol-bot
+#   journalctl -u lol-bot -f        (live logs)
+#   sudo systemctl restart lol-bot  (after git pull)
+
+[Unit]
+Description=LoL Community Discord Bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/lol-bot
+ExecStart=/usr/bin/node src/index.js
+Restart=always
+RestartSec=5
+Environment=NODE_ENV=production
+
+# Hardening (safe for this bot: outbound connections only)
+NoNewPrivileges=true
+ProtectSystem=full
+ProtectHome=false
+
+[Install]
+WantedBy=multi-user.target
